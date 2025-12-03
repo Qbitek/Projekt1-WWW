@@ -1,0 +1,876 @@
+/* ===== PALETA BARW ===== */
+:root {
+    /* Główne kolory */
+    --primary-color: #2c3e50;       /* Ciemny granat */
+    --secondary-color: #3498db;     /* Jasny niebieski */
+    --accent-color: #e74c3c;        /* Czerwony akcent */
+    --success-color: #27ae60;       /* Zielony (przyciski) */
+    
+    /* Kolory tła */
+    --bg-light: #f8f9fa;
+    --bg-white: #ffffff;
+    --bg-dark: #2c3e50;
+    
+    /* Kolory tekstu */
+    --text-dark: #2c3e50;
+    --text-light: #ffffff;
+    --text-gray: #666666;
+    --text-light-gray: #95a5a6;
+    
+    /* Kolory lig (odcienie głównej palety) */
+    --la-liga: #c0392b;             /* Ciemniejszy czerwony */
+    --premier-league: #2980b9;      /* Niebieski */
+    --serie-a: #27ae60;             /* Zielony */
+    
+    /* Cienie */
+    --shadow-light: 0 5px 15px rgba(0,0,0,0.1);
+    --shadow-medium: 0 10px 25px rgba(0,0,0,0.15);
+    --shadow-heavy: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* ===== RESET I PODSTAWOWE STYLE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1, h2, h3, h4 {
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--primary-color);
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 4px;
+    background-color: var(--secondary-color);
+    margin: 10px auto;
+    border-radius: 2px;
+}
+
+/* ===== NAWIGACJA ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-light);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    font-size: 2rem;
+    color: var(--secondary-color);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.nav-menu a:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.nav-menu a.active {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: var(--text-light);
+    transition: all 0.3s;
+}
+
+/* ===== SEKCJA HERO ===== */
+.hero {
+    background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.85)), 
+                url('https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--text-light);
+    padding: 2rem;
+    margin-bottom: 3rem;
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* ===== SEKCJA LIG ===== */
+.leagues-section {
+    padding: 4rem 0;
+    background-color: var(--bg-light);
+}
+
+.leagues-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.league-card {
+    background-color: var(--bg-white);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-dark);
+    box-shadow: var(--shadow-light);
+    transition: all 0.3s ease;
+    display: block;
+}
+
+.league-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-heavy);
+}
+
+.league-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: var(--text-light);
+    font-size: 2rem;
+    background-color: var(--secondary-color);
+}
+
+.league-la-liga {
+    background-color: var(--la-liga);
+}
+
+.league-premier {
+    background-color: var(--premier-league);
+}
+
+.league-serie-a {
+    background-color: var(--serie-a);
+}
+
+.league-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.league-card p {
+    color: var(--text-gray);
+}
+
+/* ===== SEKCJA NAJCIEKAWSZYCH MECZÓW (STRONA GŁÓWNA) ===== */
+.matches-section {
+    padding: 4rem 0;
+    background-color: var(--bg-white);
+}
+
+.matches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.match-card {
+    background-color: var(--bg-light);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: var(--shadow-light);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.match-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+    border-color: var(--secondary-color);
+}
+
+.match-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--bg-white);
+}
+
+.league-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.la-liga-badge {
+    background-color: var(--la-liga);
+}
+
+.premier-badge {
+    background-color: var(--premier-league);
+}
+
+.serie-a-badge {
+    background-color: var(--serie-a);
+}
+
+.match-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.stadium {
+    margin-left: 10px;
+    padding-left: 10px;
+    border-left: 2px solid var(--bg-white);
+    color: var(--text-gray);
+    font-weight: normal;
+    font-style: italic;
+}
+
+.teams {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+}
+
+.team-name {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.vs {
+    font-weight: bold;
+    color: var(--accent-color);
+    padding: 0 1rem;
+    font-size: 1.5rem;
+}
+
+.match-description {
+    color: var(--text-gray);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--bg-white);
+    border-bottom: 1px solid var(--bg-white);
+}
+
+.match-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.ticket-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--success-color);
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.ticket-button:hover {
+    background-color: #219653;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-light);
+}
+
+/* ===== SEKCJA O NAS ===== */
+.about-section {
+    padding: 4rem 0;
+    background-color: var(--bg-light);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-text {
+    background-color: var(--bg-white);
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow-light);
+}
+
+.about-text p {
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+}
+
+.about-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* ===== STRONY LIG ===== */
+.league-page .league-header {
+    padding: 3rem 0;
+    text-align: center;
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+    margin-bottom: 3rem;
+}
+
+.la-liga .league-header {
+    background-color: var(--la-liga);
+}
+
+.premier-league .league-header {
+    background-color: var(--premier-league);
+}
+
+.serie-a .league-header {
+    background-color: var(--serie-a);
+}
+
+.league-info h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.league-info p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* ===== SEKCJA MECZY (PODSTRONY LIG) ===== */
+.match-round {
+    margin-bottom: 4rem;
+    background-color: var(--bg-white);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow-light);
+}
+
+.round-title {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--secondary-color);
+    display: inline-block;
+}
+
+.match-card-pages {
+    background-color: var(--bg-light);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.match-card-pages:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+}
+
+.match-date-pages {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--accent-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--bg-white);
+}
+
+/* ===== PRZYCISK KUP BILET (PODSTRONY) ===== */
+.ticket-button-container {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.ticket-button-pages {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--success-color);
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    max-width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ticket-button-pages:hover {
+    background-color: #219653;
+    transform: scale(1.05);
+    box-shadow: var(--shadow-medium);
+}
+
+/* ===== SEKCJA INFORMACJI O LIDZE ===== */
+.league-info-section {
+    padding: 4rem 0;
+    background-color: var(--bg-white);
+}
+
+.info-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.info-card {
+    background-color: var(--bg-light);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.info-card i {
+    font-size: 3rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.info-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.info-card p {
+    color: var(--text-gray);
+    line-height: 1.6;
+}
+
+/* ===== STOPKA ===== */
+footer {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 3rem 0 1rem;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+}
+
+.footer-section p {
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-light-gray);
+}
+
+.footer-section i {
+    color: var(--secondary-color);
+    width: 20px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid #34495e;
+    color: var(--text-light-gray);
+}
+
+/* ===== OPTYMALNA CZYTELNOŚĆ TEKSTU ===== */
+.about-text,
+.league-info p,
+.info-card p {
+    max-width: 75ch; /* Optymalna czytelność */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ===== HAMBURGER MENU ANIMACJA ===== */
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ===== ULEPSZONA RESPONSYWNOŚĆ ===== */
+
+/* Tablet (landscape) i małe laptopy */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .leagues-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .matches-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .info-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tablet (portrait) i małe ekrany */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: var(--primary-color);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        padding: 2rem 0;
+        box-shadow: var(--shadow-heavy);
+        z-index: 999;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+
+    .hero {
+        height: auto;
+        min-height: 300px;
+        padding: 3rem 1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        padding: 0 1rem;
+    }
+
+    .league-info h1 {
+        font-size: 2.5rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .matches-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .teams {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .vs {
+        padding: 0.5rem 0;
+    }
+    
+    .about-text,
+    .league-info p,
+    .info-card p {
+        max-width: 100%;
+    }
+    
+    .league-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    .match-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .match-actions {
+        flex-direction: column;
+    }
+    
+    .ticket-button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .about-text {
+        padding: 1.5rem;
+    }
+}
+
+/* Smartfony (większe) */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .league-card,
+    .match-card,
+    .info-card {
+        padding: 1.5rem;
+    }
+
+    .hero-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .team-name {
+        font-size: 1rem;
+        word-break: break-word;
+        text-align: center;
+    }
+    
+    .match-date {
+        font-size: 0.8rem;
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .stadium {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--bg-white);
+        padding-top: 5px;
+        margin-top: 5px;
+    }
+    
+    .footer-content {
+        gap: 1.5rem;
+    }
+    
+    .footer-section {
+        text-align: center;
+    }
+}
+
+/* Bardzo małe telefony */
+@media (max-width: 360px) {
+    .hero-content h2 {
+        font-size: 1.5rem;
+    }
+    
+    .hero-content p {
+        font-size: 0.9rem;
+    }
+    
+    .league-card {
+        padding: 1rem;
+    }
+    
+    .match-card {
+        padding: 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .navbar {
+        padding: 1rem;
+    }
+    
+    .logo h1 {
+        font-size: 1.2rem;
+    }
+}
+
+/* Duże ekrany */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1400px;
+    }
+}
+
+/* Ekstremalnie duże ekrany */
+@media (min-width: 1600px) {
+    .container {
+        max-width: 1600px;
+    }
+    
+    .hero {
+        height: 500px;
+    }
+    
+    .hero-content h2 {
+        font-size: 3.5rem;
+    }
+    
+    .hero-content p {
+        font-size: 1.5rem;
+    }
+}
+
+/* Poprawki dla orientacji landscape na telefonach */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        height: auto;
+        min-height: 250px;
+        padding: 1.5rem;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .hero-content p {
+        font-size: 0.9rem;
+    }
+    
+    .navbar {
+        padding: 0.5rem 1rem;
+    }
+    
+    .nav-menu.active {
+        top: 60px;
+        padding: 1rem 0;
+    }
+}
